@@ -1,0 +1,83 @@
+---
+import "@/styles/base.css";
+import Footer from "@/components/layout/Footer.astro";
+import Nav from "@/components/layout/Nav.astro";
+import Preloader from "@/components/layout/Preloader.astro";
+import { site } from "@/data/site";
+import { plans } from "@/data/content";
+import ogImage from "@/assets/images/consultorio-sofa.jpg";
+
+interface Props { title?: string; description?: string }
+const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, "https://luciaramos.pe").href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Psychologist",
+  name: `${site.fullName} · ${site.role}`,
+  description,
+  url: "https://luciaramos.pe",
+  image: new URL(ogImage.src, "https://luciaramos.pe").href,
+  telephone: site.phone,
+  email: site.email,
+  priceRange: "S/ 140 – S/ 220",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address,
+    addressLocality: "Miraflores",
+    addressRegion: "Lima",
+    addressCountry: "PE",
+  },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "20:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "13:00" },
+  ],
+  makesOffer: plans.map((p) => ({
+    "@type": "Offer",
+    name: p.name,
+    price: p.price,
+    priceCurrency: "PEN",
+  })),
+};
+---
+
+<!doctype html>
+<html lang="es-PE" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage.src} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f4efe6" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&display=swap" rel="stylesheet" />
+    <script is:inline>
+      // Aplica el tema guardado antes de pintar, para evitar un parpadeo.
+      try {
+        const t = localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="is-loading">
+    <Preloader />
+    <Nav />
+    <main id="top"><slot /></main>
+    <Footer />
+
+    <script>
+      import { initApp } from "@/lib/animations";
+      initApp();
+    </script>
+  </body>
+</html>

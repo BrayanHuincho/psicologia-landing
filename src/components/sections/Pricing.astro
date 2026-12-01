@@ -1,0 +1,79 @@
+---
+import { Image } from "astro:assets";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import online from "@/assets/images/online.jpg";
+import sala from "@/assets/images/sala.jpg";
+import sillon from "@/assets/images/sillon.jpg";
+import { plans } from "@/data/content";
+
+const photos = { presencial: sala, online, pareja: sillon } as const;
+
+const notes = [
+  { title: "Paquete de 4 sesiones", text: "S/ 520 online o S/ 600 presencial, para usar en 6 semanas." },
+  { title: "Formas de pago", text: "Yape, Plin o transferencia BCP e Interbank antes de la sesión." },
+  { title: "Comprobante", text: "Recibo por honorarios electrónico, útil para reembolso de tu EPS." },
+];
+---
+
+<section class="section section--alt" id="tarifas">
+  <div class="wrap">
+    <SectionHead pill="Modalidades y tarifas" title="Lo que cuesta <em>cada sesión.</em>">
+      Todas las sesiones son confidenciales y cuestan lo mismo en la mañana, en la noche o en sábado. Se paga antes de cada sesión.
+    </SectionHead>
+
+    <div class="plans">
+      {plans.map((p) => (
+        <article class:list={["plan", { "plan--featured": p.featured }]} data-plan>
+          <div class="thumb">
+            <Image src={photos[p.key as keyof typeof photos]} alt="" widths={[400, 640]} sizes="(max-width: 1000px) 90vw, 28vw" />
+          </div>
+          <div class="body">
+            <div class="row">
+              <h3>{p.name}</h3>
+            </div>
+            <p class="where">{p.where} · {p.duration}</p>
+            <p class="price"><small>S/</small><b data-count={p.price}>{p.price}</b></p>
+            <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
+            <a href="#reserva" class:list={["btn", p.featured ? "btn--terra" : "btn--line"]} data-plan-cta={p.key}>Reservar {p.key === "pareja" ? "en pareja" : p.key}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <ul class="notes">
+      {notes.map((n) => <li data-fade><b>{n.title}</b><span>{n.text}</span></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .plan { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--line); }
+  .plan--featured { background: var(--deep); color: var(--on-deep); border-color: var(--deep); }
+  .thumb { margin: 10px 10px 0; overflow: hidden; border-radius: 24px; aspect-ratio: 16 / 8; }
+  .thumb :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 22px 26px 26px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .where { font-size: .9rem; color: var(--ink-2); }
+  .plan--featured .where { color: color-mix(in srgb, var(--on-deep) 72%, transparent); }
+  .price { display: flex; align-items: baseline; gap: 6px; margin: 4px 0 6px; }
+  .price small { font: 600 1rem var(--sans); }
+  .price b { font: 400 3.4rem/1 var(--serif); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  ul { list-style: none; display: grid; gap: 8px; margin-bottom: 18px; font-size: .93rem; }
+  .plan li { padding-left: 24px; position: relative; }
+  .plan li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 12px; height: 7px; border-left: 2px solid var(--sage); border-bottom: 2px solid var(--sage); rotate: -45deg; }
+  .plan--featured li::before { border-color: #a9c0ab; }
+  .plan .btn { margin-top: auto; }
+  .plan--featured .btn { --fill: var(--on-deep); --fill-ink: var(--deep); }
+
+
+  .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; list-style: none; }
+  .notes li { display: grid; gap: 4px; padding: 18px 22px; border-radius: var(--r); background: var(--bg); font-size: .92rem; }
+  .notes span { color: var(--ink-2); }
+
+  @media (max-width: 1000px) {
+    .plans, .notes { grid-template-columns: 1fr; }
+    .plans { max-width: 560px; margin-inline: auto; }
+    .notes { max-width: 560px; margin-inline: auto; }
+  }
+</style>

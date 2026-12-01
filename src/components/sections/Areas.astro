@@ -1,0 +1,50 @@
+---
+import SectionHead from "@/components/ui/SectionHead.astro";
+import { areas } from "@/data/content";
+---
+
+<section class="section" id="ayuda">
+  <div class="wrap">
+    <SectionHead pill="Motivos de consulta" title="¿En qué te puedo <em>ayudar?</em>">
+      No necesitas un diagnóstico para empezar. Estos son los temas que más trabajo; si lo tuyo no aparece, escríbeme igual.
+    </SectionHead>
+
+    <div class="grid" data-areas>
+      {areas.map((a) => (
+        <article class:list={["card", `card--${a.tone}`]} data-area>
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d={a.icon} data-area-icon /></svg>
+          <h3>{a.title}</h3>
+          <p>{a.text}</p>
+          <ul class="signs" aria-label={`Señales frecuentes de ${a.title.toLowerCase()}`}>
+            {a.signs.map((s) => <li>{s}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <p class="more" data-fade>
+      También acompaño crisis de etapa, decisiones difíciles y adaptación después de mudarte de ciudad o país.
+      <a href="#reserva" class="link">Cuéntame tu caso</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { display: flex; flex-direction: column; gap: 12px; padding: 28px 28px 26px; border-radius: var(--r-lg); border: 1px solid transparent; transition: border-color .6s, translate .8s var(--ease); }
+  .card:hover { translate: 0 -4px; }
+  .card--sage { background: var(--sage-soft); }
+  .card--sand { background: var(--card); border-color: var(--line); }
+  .card--terra { background: var(--terra-soft); }
+  .icon { width: 46px; height: 46px; margin-bottom: 6px; fill: none; stroke: var(--sage); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card--terra .icon { stroke: var(--terra-d); }
+  h3 { font-size: 1.6rem; }
+  p { color: var(--ink-2); font-size: .98rem; }
+  .signs { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-top: auto; padding-top: 8px; }
+  .signs li { padding: 4px 11px; border-radius: 99px; font-size: .78rem; font-weight: 500; background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--ink); }
+  .card--sand .signs li { background: var(--bg-2); }
+  .more { margin-top: 28px; color: var(--ink-2); max-width: 70ch; }
+
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .card { padding: 24px; } }
+</style>

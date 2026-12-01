@@ -1,0 +1,78 @@
+---
+import Logo from "@/components/ui/Logo.astro";
+import { navLinks, site } from "@/data/site";
+---
+
+<header class="nav" data-nav>
+  <a href="#top" class="brand" aria-label={`${site.name}, ir al inicio`}>
+    <Logo size={38} />
+    <span class="word"><b>{site.name}</b><small>{site.role}</small></span>
+  </a>
+
+  <nav class="links" aria-label="Principal">
+    {navLinks.map((l) => <a href={l.href} data-nav-link>{l.label}</a>)}
+  </nav>
+
+  <div class="actions">
+    <button class="theme" data-theme-toggle aria-label="Cambiar a modo oscuro">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
+    </button>
+    <a href="#reserva" class="btn btn--terra cta">Reservar sesión</a>
+    <button class="burger" data-burger aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
+  <nav class="menu-links" aria-label="Menú móvil">
+    {navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+  <a href="#reserva" class="btn btn--terra">Reservar sesión</a>
+  <p>{site.address} · {site.phone}</p>
+</div>
+
+<style>
+  .nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px var(--pad); border-bottom: 1px solid transparent; transition: background-color .6s, border-color .6s; }
+  .nav:global(.is-solid) { background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-color: var(--line); }
+
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .word { display: grid; line-height: 1.1; }
+  .word b { font: 400 1.35rem/1.1 var(--serif); letter-spacing: -.01em; }
+  .word small { font-size: .74rem; color: var(--ink-2); letter-spacing: .02em; }
+
+  .links { display: flex; gap: 2px; font-size: .92rem; font-weight: 500; }
+  .links a { padding: 8px 14px; border-radius: 99px; transition: background-color .5s, color .5s; }
+  .links a:hover { background: var(--sage-soft); color: var(--sage); }
+  .links a:global(.is-active) { color: var(--sage); background: var(--sage-soft); }
+
+  .actions { display: flex; align-items: center; gap: 10px; }
+  .theme { position: relative; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: border-color .4s; }
+  .theme:hover { border-color: var(--sage); }
+  .theme svg { position: absolute; width: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transition: opacity .5s, rotate .6s var(--ease); }
+  .moon { opacity: 0; rotate: -40deg; }
+  :global([data-theme="dark"]) .sun { opacity: 0; rotate: 40deg; }
+  :global([data-theme="dark"]) .moon { opacity: 1; rotate: 0deg; }
+  .cta { padding: 12px 20px; }
+
+  .burger { display: none; position: relative; width: 42px; height: 42px; }
+  .burger span { position: absolute; left: 10px; right: 10px; height: 1.5px; background: var(--ink); transition: translate .5s var(--ease), rotate .5s var(--ease); }
+  .burger span:first-child { top: 16px; }
+  .burger span:last-child { top: 25px; }
+  .burger[aria-expanded="true"] span:first-child { translate: 0 4.5px; rotate: 45deg; }
+  .burger[aria-expanded="true"] span:last-child { translate: 0 -4.5px; rotate: -45deg; }
+
+  .menu { position: fixed; inset: 0; z-index: 45; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 28px; padding: 90px var(--pad) var(--pad); background: var(--bg-2); visibility: hidden; opacity: 0; }
+  .menu-links { display: grid; gap: 4px; }
+  .menu-links a { font: 400 2.2rem/1.25 var(--serif); letter-spacing: -.02em; }
+  .menu p { color: var(--ink-2); font-size: .9rem; }
+
+  @media (max-width: 1100px) {
+    .links, .cta { display: none; }
+    .burger { display: block; }
+  }
+  @media (max-width: 420px) {
+    .word small { display: none; }
+  }
+</style>

@@ -1,0 +1,18 @@
+---
+import { site } from "@/data/site";
+---
+
+<div class="loader" data-loader aria-hidden="true">
+  <div class="mark">
+    <p class="name" data-loader-name>{site.name}</p>
+    <span class="rule"><span data-loader-rule></span></span>
+  </div>
+</div>
+
+<style>
+  .loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--deep); color: var(--on-deep); }
+  .mark { display: grid; justify-items: center; gap: 14px; }
+  .name { font: 400 clamp(2.4rem, 6vw, 3.4rem)/1.05 var(--serif); letter-spacing: -.02em; }
+  .rule { display: block; width: 180px; height: 1px; background: color-mix(in srgb, var(--on-deep) 18%, transparent); }
+  .rule span { display: block; height: 100%; background: #e3a58c; transform-origin: 0 50%; transform: scaleX(0); }
+</style>

@@ -1,0 +1,52 @@
+/* Design tokens: única fuente de verdad para color, tipo y movimiento. */
+:root {
+  --bg: #f4efe6;
+  --bg-2: #ebe4d6;
+  --card: #fbf8f2;
+  --ink: #26302a;
+  --ink-2: #5f675f;
+  --line: #ddd4c3;
+
+  --sage: #3f5545;
+  --sage-2: #5b7361;
+  --sage-soft: #d7ddcd;
+  --terra: #b4634a;
+  --terra-d: #8f4a35;
+  --terra-soft: #efd9cc;
+  --on-sage: #f4efe6;
+  --deep: #34473b;
+  --deep-2: #3d5245;
+  --on-deep: #efe9de;
+
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "DM Sans", system-ui, sans-serif;
+
+  --pad: clamp(16px, 5vw, 72px);
+  --section-y: clamp(56px, 6vw, 96px);
+  --r: 20px;
+  --r-lg: 32px;
+  --max: 1240px;
+
+  --ease: cubic-bezier(.33, 1, .68, 1);
+  --ease-soft: cubic-bezier(.45, 0, .2, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #181c19;
+  --bg-2: #1f2420;
+  --card: #232924;
+  --ink: #ebe5d9;
+  --ink-2: #a7ab9f;
+  --line: #333a34;
+
+  --sage: #9db7a2;
+  --sage-2: #8aa48f;
+  --sage-soft: #2c372f;
+  --terra: #c97a5f;
+  --terra-d: #e09a80;
+  --terra-soft: #3a2b25;
+  --on-sage: #15201a;
+  --deep: #202822;
+  --deep-2: #283229;
+  --on-deep: #e8e2d6;
+}

@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+import lago from "@/assets/images/lago.jpg";
+
+const tips = [
+  "Siéntate con la espalda apoyada y los pies en el suelo.",
+  "Inhala por la nariz mientras la línea sube, sostén un momento y exhala por la boca mientras baja.",
+  "Si te mareas, vuelve a tu respiración normal. No hay forma incorrecta de hacerlo.",
+];
+---
+
+<section class="breathing" id="respira">
+  <div class="wrap grid">
+    <div class="copy">
+      <span class="pill pill--light" data-fade>Ejercicio de respiración</span>
+      <h2 data-split>Un minuto para <em>bajar el ritmo.</em></h2>
+      <p class="lead" data-fade>
+        Respirar más lento le avisa al cuerpo que no hay peligro. Es lo primero que practico con quienes llegan con
+        ansiedad, y puedes hacerlo antes de una reunión, en el tráfico o antes de dormir.
+      </p>
+      <ul class="tips">
+        {tips.map((t) => <li data-fade>{t}</li>)}
+      </ul>
+    </div>
+
+    <div class="exercise" data-breath>
+      <figure class="scene">
+        <Image src={lago} alt="Lago en calma entre montañas, con una persona sentada al final del muelle" widths={[560, 900]} sizes="(max-width: 1000px) 92vw, 44vw" data-breath-photo />
+        <span class="rise" aria-hidden="true" data-breath-rise><span class="horizon"></span></span>
+      </figure>
+
+      <div class="readout" aria-live="polite">
+        <p class="word" data-breath-word>Cuando quieras</p>
+        <div class="meter" aria-hidden="true">
+          <span class="track"><span class="fill" data-breath-bar></span></span>
+          <span class="secs" data-breath-secs></span>
+        </div>
+        <p class="note" data-breath-note>Inhala 4 s, sostén 2 s y exhala 4 s. Ocho vueltas, poco más de un minuto.</p>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn btn--terra toggle" data-breath-toggle>Empezar</button>
+        <button type="button" class="end" data-breath-end hidden>Terminar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .breathing { background: var(--deep); color: var(--on-deep); padding: var(--section-y) var(--pad); overflow: hidden; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 96px); align-items: center; }
+  .copy { display: grid; gap: 18px; justify-items: start; }
+  .pill--light { background: color-mix(in srgb, var(--on-deep) 14%, transparent); color: var(--on-deep); }
+  h2 em { color: #e3a58c; }
+  .lead { color: color-mix(in srgb, var(--on-deep) 78%, transparent); }
+  .tips { list-style: none; display: grid; width: 100%; max-width: 520px; margin-top: 8px; border-top: 1px solid color-mix(in srgb, var(--on-deep) 18%, transparent); }
+  .tips li { padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, var(--on-deep) 18%, transparent); font-size: .97rem; }
+
+  .exercise { display: grid; justify-items: center; gap: 22px; padding: 14px 14px clamp(24px, 3vw, 34px); border-radius: 40px; background: var(--deep-2); text-align: center; }
+  .scene { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 26px; }
+  .scene :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+  /* La línea vive en el borde superior de una capa del alto de la foto: se mueve con yPercent. */
+  .rise { position: absolute; inset: 0; pointer-events: none; }
+  .horizon { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #f4efe6; }
+
+  .readout { display: grid; justify-items: center; gap: 12px; width: 100%; }
+  .word { font: 400 clamp(2.2rem, 4vw, 3rem)/1.05 var(--serif); letter-spacing: -.02em; min-height: 1.1em; }
+  .meter { display: flex; align-items: center; gap: 12px; width: min(100%, 240px); }
+  .track { flex: 1; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--on-deep) 16%, transparent); overflow: hidden; }
+  .fill { display: block; height: 100%; background: #e3a58c; transform-origin: 0 50%; transform: scaleX(0); }
+  .secs { width: 2.2em; text-align: right; font-size: .85rem; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--on-deep) 70%, transparent); }
+  .note { max-width: 34ch; font-size: .88rem; color: color-mix(in srgb, var(--on-deep) 62%, transparent); min-height: 2.8em; }
+
+  .controls { display: flex; align-items: center; gap: 18px; margin-top: 4px; }
+  .toggle { min-width: 140px; --fill: var(--on-deep); --fill-ink: var(--deep); }
+  .end { font-size: .9rem; color: color-mix(in srgb, var(--on-deep) 75%, transparent); border-bottom: 1px solid currentColor; transition: color .4s; }
+  .end:hover { color: var(--on-deep); }
+  .end[hidden] { display: none; }
+
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+</style>

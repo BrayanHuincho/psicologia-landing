@@ -1,0 +1,86 @@
+---
+import { Image } from "astro:assets";
+import lucia from "@/assets/images/lucia.jpg";
+import sala from "@/assets/images/sala-salvia.jpg";
+import { credentials, stats } from "@/data/content";
+import { site } from "@/data/site";
+---
+
+<section class="section section--alt about" id="sobre-mi">
+  <div class="wrap grid">
+    <figure class="media">
+      <div class="frame">
+        <div class="photo" data-about-photo>
+          <Image src={lucia} alt="Lucía Ramos, psicóloga clínica, sonriendo" widths={[480, 720, 960]} sizes="(max-width: 1000px) 76vw, 32vw" data-about-img />
+        </div>
+        <div class="room" data-about-room>
+          <Image src={sala} alt="Sala del consultorio con sofá claro, cojines y plantas" widths={[240, 400]} sizes="(max-width: 1000px) 34vw, 14vw" />
+        </div>
+      </div>
+      <figcaption class="caption" data-fade>Consultorio: {site.address}</figcaption>
+    </figure>
+
+    <div class="text">
+      <span class="pill" data-fade>Sobre mí</span>
+      <h2 data-split>Hola, soy Lucía. Escucho sin apuro <em>y sin juzgar.</em></h2>
+      <p class="lead" data-fade>
+        Trabajo desde la terapia cognitivo-conductual y la terapia focalizada en la emoción. En sencillo: vemos
+        juntos qué piensas, qué sientes y qué haces cuando algo te pesa, y practicamos maneras nuevas de responder.
+      </p>
+      <p class="p2" data-fade>
+        Antes de tener consulta propia trabajé seis años en el servicio de salud mental de un hospital de Lima.
+        Ahí aprendí que nadie llega “tarde” a terapia y que una buena primera conversación cambia mucho.
+      </p>
+
+      <ol class="creds">
+        {credentials.map((c) => (
+          <li data-cred>
+            <span class="year">{c.year}</span>
+            <span><b>{c.title}</b><small>{c.place}</small></span>
+          </li>
+        ))}
+      </ol>
+
+      <ul class="stats">
+        {stats.map((s) => (
+          <li data-fade><b data-count={s.value} data-suffix={s.suffix ?? ""}>{s.value}{s.suffix}</b><span>{s.label}</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(36px, 6vw, 96px); align-items: center; }
+  /* Retrato en arco como imagen principal; la sala, más pequeña, apoyada en la esquina inferior. */
+  .media { width: 100%; max-width: 460px; justify-self: center; display: grid; gap: 14px; }
+  .frame { position: relative; padding: 0 14% 12% 0; }
+  .photo { overflow: hidden; aspect-ratio: 4 / 5; border-radius: 999px 999px var(--r-lg) var(--r-lg); background: var(--sage-soft); }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+  .room { position: absolute; right: 0; bottom: 0; width: 42%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 22px; border: 6px solid var(--bg-2); background: var(--bg-2); }
+  .room :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .caption { font-size: .85rem; color: var(--ink-2); }
+
+  .text { display: grid; gap: 18px; justify-items: start; }
+  .p2 { color: var(--ink-2); max-width: 56ch; }
+
+  .creds { list-style: none; display: grid; width: 100%; margin-top: 6px; border-top: 1px solid var(--line); }
+  .creds li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .year { font: 500 1rem/1.5 var(--serif); color: var(--terra); }
+  .creds b { display: block; font-weight: 600; font-size: .98rem; }
+  .creds small { color: var(--ink-2); font-size: .86rem; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; width: 100%; margin-top: 8px; }
+  .stats li { display: grid; gap: 2px; }
+  .stats b { font: 400 clamp(2rem, 3.4vw, 2.8rem)/1 var(--serif); color: var(--sage); }
+  .stats span { font-size: .85rem; color: var(--ink-2); }
+
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: 1fr; }
+    .media { max-width: 420px; }
+  }
+  @media (max-width: 520px) {
+    .stats { grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .room { border-width: 4px; border-radius: 16px; }
+  }
+</style>

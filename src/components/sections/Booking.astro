@@ -1,0 +1,222 @@
+---
+import { booking } from "@/data/content";
+import { site } from "@/data/site";
+
+const stepNames = ["Motivo", "Modalidad", "Día y hora", "Tus datos"];
+const after = [
+  "Te escribo por WhatsApp para confirmar el horario.",
+  "Pagas por Yape, Plin o transferencia antes de la sesión.",
+  "Recibes un cuestionario corto y, si es online, el enlace.",
+];
+---
+
+<section class="section booking" id="reserva">
+  <div class="wrap grid">
+    <div class="intro">
+      <span class="pill pill--terra" data-fade>Reserva</span>
+      <h2 data-split>Separa tu primera <em>sesión.</em></h2>
+      <p class="lead" data-fade>No se cobra nada hasta que confirmemos el horario. Si luego necesitas cambiarlo, solo respóndeme el mensaje.</p>
+
+      <div class="after" data-fade>
+        <p class="after-title">Después de enviar</p>
+        <ol>{after.map((a) => <li>{a}</li>)}</ol>
+      </div>
+
+      <p class="alt" data-fade>¿Prefieres llamar? <a href={`tel:${site.phone.replace(/\s/g, "")}`} class="link">{site.phone}</a></p>
+    </div>
+
+    <form class="form" data-booking novalidate aria-label="Reservar una sesión">
+      <div class="head" data-booking-head>
+        <p class="status"><span>Paso <b data-booking-num>1</b> de 4</span><span class="sname" data-booking-name>{stepNames[0]}</span></p>
+        <span class="track" aria-hidden="true"><span class="fill" data-booking-fill></span></span>
+        <ol class="names" aria-hidden="true">
+          {stepNames.map((n, i) => <li class:list={{ "is-active": i === 0 }} data-booking-indicator>{n}</li>)}
+        </ol>
+      </div>
+
+      <div class="box" data-booking-box>
+        <fieldset class="fstep is-active" data-step data-step-name={stepNames[0]}>
+          <legend>¿Qué te gustaría trabajar?</legend>
+          <p class="hint">Es solo para preparar la sesión; puedes cambiarlo cuando hablemos.</p>
+          <div class="chips" data-group="motivo" role="group" aria-label="Motivo de consulta">
+            {booking.reasons.map((r) => <button type="button" aria-pressed="false" data-value={r}>{r}</button>)}
+          </div>
+        </fieldset>
+
+        <fieldset class="fstep" data-step data-step-name={stepNames[1]}>
+          <legend>¿Cómo prefieres la sesión?</legend>
+          <p class="hint">Ambas duran 50 minutos y tienen el mismo enfoque.</p>
+          <div class="modes" data-group="modalidad" role="group" aria-label="Modalidad">
+            {booking.modes.map((m) => (
+              <button type="button" aria-pressed="false" data-value={m.key} data-price={m.price}>
+                <span class="mode-top">
+                  <b>{m.key}</b>
+                  <span class="radio" aria-hidden="true"></span>
+                </span>
+                <small>{m.detail}</small>
+                <span class="mode-price">S/ {m.price}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="fstep" data-step data-step-name={stepNames[2]}>
+          <legend>Elige día y hora</legend>
+          <p class="hint" data-month-label>Próximos días disponibles</p>
+          <div class="days" data-group="dia" data-days role="group" aria-label="Día"></div>
+          <p class="sub">Horarios libres</p>
+          <div class="chips hours" data-group="hora" data-hours role="group" aria-label="Hora">
+            <p class="empty">Primero elige un día.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fstep" data-step data-step-name={stepNames[3]}>
+          <legend>¿Cómo te contacto?</legend>
+          <p class="hint">Solo uso estos datos para coordinar la cita. Nada se comparte.</p>
+          <div class="fields">
+            <label class="field">
+              <input name="nombre" required minlength="3" autocomplete="name" placeholder=" " />
+              <span>Nombre y apellido</span>
+              <em class="msg">Escribe tu nombre para saber cómo llamarte.</em>
+            </label>
+            <label class="field">
+              <input name="tel" required inputmode="tel" autocomplete="tel" pattern="9[0-9]{2} ?[0-9]{3} ?[0-9]{3}" placeholder=" " />
+              <span>Celular (WhatsApp)</span>
+              <em class="msg">Debe ser un celular peruano de 9 dígitos que empiece con 9.</em>
+            </label>
+            <label class="field field--full">
+              <input name="email" type="email" autocomplete="email" placeholder=" " />
+              <span>Correo (opcional)</span>
+              <em class="msg">Revisa el formato del correo.</em>
+            </label>
+            <label class="field field--full">
+              <textarea name="nota" rows="2" placeholder=" " maxlength="400"></textarea>
+              <span>Algo que quieras contarme antes (opcional)</span>
+            </label>
+          </div>
+          <label class="check">
+            <input type="checkbox" name="acepto" required />
+            <span class="box-ui" aria-hidden="true"></span>
+            <span>Acepto que mis datos se usen solo para coordinar la cita.</span>
+          </label>
+        </fieldset>
+
+        <div class="fstep done" data-step data-step-name="Listo">
+          <svg class="tick" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" /><path d="M25 41l10 10 20-22" /></svg>
+          <h3>Gracias, <span data-done-name></span>.</h3>
+          <p class="done-lead">Recibí tu solicitud. Te escribo por WhatsApp en menos de 24 horas para confirmar.</p>
+          <dl class="summary" data-done-summary></dl>
+          <button type="button" class="link again" data-booking-reset>Hacer otra reserva</button>
+        </div>
+      </div>
+
+      <p class="error" role="alert" data-booking-error></p>
+      <div class="actions" data-booking-actions>
+        <button type="button" class="btn btn--line prev" data-prev>Atrás</button>
+        <button type="button" class="btn btn--terra" data-next>Continuar</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .grid > * { min-width: 0; }
+  .grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(36px, 5vw, 80px); align-items: start; }
+  .intro { display: grid; gap: 18px; justify-items: start; position: sticky; top: 100px; }
+  .after { width: 100%; padding: 22px 24px; border-radius: var(--r); background: var(--sage-soft); }
+  .after-title { font-weight: 600; margin-bottom: 10px; color: var(--sage); }
+  .after ol { padding-left: 20px; display: grid; gap: 6px; font-size: .95rem; }
+  .after li::marker { color: var(--sage); font-weight: 600; }
+  .alt { color: var(--ink-2); font-size: .95rem; }
+
+  .form { display: flex; flex-direction: column; padding: clamp(22px, 3.2vw, 40px); border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--line); }
+
+  .head { margin-bottom: 26px; }
+  .status { display: flex; justify-content: space-between; font-size: .88rem; color: var(--ink-2); margin-bottom: 10px; }
+  .status b { color: var(--ink); }
+  .sname { display: none; font-weight: 600; color: var(--sage); }
+  .track { display: block; height: 4px; border-radius: 4px; background: var(--bg-2); overflow: hidden; }
+  .fill { display: block; height: 100%; border-radius: inherit; background: var(--sage); transform-origin: 0 50%; transform: scaleX(.25); }
+  .names { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin-top: 10px; font-size: .78rem; color: var(--ink-2); }
+  .names li { transition: color .6s; }
+  .names li:global(.is-active), .names li:global(.is-done) { color: var(--ink); font-weight: 600; }
+
+  .box { position: relative; }
+  .fstep { display: none; border: 0; min-width: 0; }
+  .fstep.is-active { display: block; }
+  legend { font: 400 1.75rem/1.15 var(--serif); letter-spacing: -.01em; margin-bottom: 6px; }
+  .hint { color: var(--ink-2); font-size: .92rem; margin-bottom: 20px; }
+  .sub { margin: 22px 0 10px; font-weight: 600; font-size: .92rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips :global(button) { padding: 11px 18px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); font-size: .93rem; font-weight: 500; transition: background-color .5s, color .5s, border-color .5s; }
+  .chips :global(button:hover:not(:disabled)) { border-color: var(--sage); }
+  .chips :global(button[aria-pressed="true"]) { background: var(--sage); border-color: var(--sage); color: var(--on-sage); }
+  .chips :global(button:disabled) { opacity: .45; text-decoration: line-through; cursor: not-allowed; }
+  .empty { color: var(--ink-2); font-size: .9rem; }
+
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .modes button { display: grid; gap: 4px; text-align: left; padding: 20px; border-radius: var(--r); border: 1px solid var(--line); background: var(--bg); transition: background-color .5s, border-color .5s; }
+  .modes button:hover { border-color: var(--sage); }
+  .mode-top { display: flex; justify-content: space-between; align-items: center; }
+  .mode-top b { font: 400 1.35rem var(--serif); }
+  .radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); transition: border-color .5s, border-width .5s; }
+  .modes small { color: var(--ink-2); font-size: .88rem; }
+  .mode-price { margin-top: 10px; font: 500 1.15rem var(--serif); color: var(--sage); }
+  .modes button[aria-pressed="true"] { border-color: var(--sage); background: var(--sage-soft); }
+  .modes button[aria-pressed="true"] .radio { border-color: var(--sage); border-width: 6px; }
+
+  .days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+  .days :global(button) { flex: none; display: grid; justify-items: center; gap: 2px; width: 66px; padding: 10px 0; border-radius: 18px; border: 1px solid var(--line); background: var(--bg); line-height: 1.15; transition: background-color .5s, color .5s, border-color .5s; }
+  .days :global(button:hover) { border-color: var(--sage); }
+  .days :global(small) { font-size: .72rem; text-transform: capitalize; color: var(--ink-2); }
+  .days :global(b) { font: 400 1.45rem var(--serif); }
+  .days :global(button[aria-pressed="true"]) { background: var(--sage); border-color: var(--sage); color: var(--on-sage); }
+  .days :global(button[aria-pressed="true"] small) { color: inherit; opacity: .8; }
+
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field { position: relative; display: block; }
+  .field--full { grid-column: 1 / -1; }
+  .field input, .field textarea { width: 100%; padding: 26px 16px 10px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); outline: none; resize: vertical; transition: border-color .5s, background-color .5s; }
+  .field input:focus, .field textarea:focus { border-color: var(--sage); background: var(--card); }
+  .field > span { position: absolute; left: 17px; top: 18px; color: var(--ink-2); pointer-events: none; transform-origin: 0 0; transition: translate .5s var(--ease), scale .5s var(--ease); }
+  .field input:focus + span, .field input:not(:placeholder-shown) + span,
+  .field textarea:focus + span, .field textarea:not(:placeholder-shown) + span { translate: 0 -10px; scale: .76; }
+  .msg { display: none; margin-top: 6px; font-style: normal; font-size: .82rem; color: var(--terra-d); }
+  .field:global(.is-error) input { border-color: var(--terra); }
+  .field:global(.is-error) .msg { display: block; }
+
+  .check { display: flex; align-items: flex-start; gap: 12px; margin-top: 16px; font-size: .9rem; color: var(--ink-2); cursor: pointer; }
+  .check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .box-ui { flex: none; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--line); background: var(--bg); position: relative; transition: background-color .4s, border-color .4s; }
+  .box-ui::after { content: ""; position: absolute; left: 6px; top: 3px; width: 6px; height: 11px; border: solid var(--on-sage); border-width: 0 2px 2px 0; rotate: 45deg; opacity: 0; transition: opacity .3s; }
+  .check input:checked + .box-ui { background: var(--sage); border-color: var(--sage); }
+  .check input:checked + .box-ui::after { opacity: 1; }
+  .check input:focus-visible + .box-ui { outline: 2px solid var(--terra); outline-offset: 3px; }
+  .check:global(.is-error) .box-ui { border-color: var(--terra); }
+
+  .done { text-align: center; padding: 8px 0 4px; }
+  .tick { width: 84px; margin: 0 auto 18px; fill: none; stroke: var(--sage); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .done h3 { font-size: 2rem; }
+  .done-lead { color: var(--ink-2); max-width: 40ch; margin: 8px auto 22px; }
+  .summary { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; text-align: left; padding: 20px 22px; border-radius: var(--r); background: var(--bg); font-size: .93rem; }
+  .summary :global(dt) { color: var(--ink-2); }
+  .summary :global(dd) { font-weight: 600; }
+  .again { margin-top: 20px; }
+
+  .error { min-height: 1.5em; margin-top: 14px; color: var(--terra-d); font-size: .9rem; font-weight: 500; }
+  .actions[hidden] { display: none; }
+  .actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; }
+  .prev { visibility: hidden; }
+
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: 1fr; }
+    .intro { position: static; }
+  }
+  @media (max-width: 560px) {
+    .modes, .fields { grid-template-columns: 1fr; }
+    .names { display: none; }
+    .sname { display: inline; }
+    legend { font-size: 1.5rem; }
+  }
+</style>

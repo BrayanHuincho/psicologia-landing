@@ -1,0 +1,61 @@
+---
+import { testimonials } from "@/data/content";
+---
+
+<section class="section" id="testimonios">
+  <div class="wrap grid">
+    <div class="side">
+      <span class="pill" data-fade>Testimonios</span>
+      <h2 data-split>Lo que cuentan <em>quienes vinieron.</em></h2>
+      <p class="note" data-fade>Compartidos con permiso. Uso solo iniciales y la edad, porque la confidencialidad también aplica aquí.</p>
+    </div>
+
+    <div class="quotes" data-quotes aria-roledescription="carrusel" aria-label="Testimonios">
+      <div class="stack">
+        {testimonials.map((t, i) => (
+          <figure class:list={["quote", { "is-active": i === 0 }]} data-quote aria-hidden={i === 0 ? "false" : "true"}>
+            <blockquote><p data-quote-text>{t.quote}</p></blockquote>
+            <figcaption><span class="ini" aria-hidden="true">{t.initials.replace(/[^A-Z]/g, "").slice(0, 2)}</span><span><b>{t.initials}</b><small>{t.detail}</small></span></figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="bar">
+        <div class="ctrl">
+          <button type="button" class="arrow" data-quote-prev aria-label="Testimonio anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg></button>
+          <button type="button" class="arrow" data-quote-next aria-label="Testimonio siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg></button>
+        </div>
+        <p class="counter"><b data-quote-index>1</b> / {testimonials.length}</p>
+        <span class="progress" aria-hidden="true"><span data-quote-progress></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(36px, 6vw, 96px); align-items: center; }
+  .side { display: grid; gap: 18px; justify-items: start; }
+  .note { color: var(--ink-2); max-width: 40ch; font-size: .95rem; }
+
+  .quotes { padding: clamp(28px, 4vw, 48px); border-radius: var(--r-lg); background: var(--terra-soft); }
+  .stack { display: grid; }
+  .quote { grid-area: 1 / 1; visibility: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+  .quote.is-active { visibility: visible; }
+  blockquote p { font: 400 clamp(1.45rem, 2.5vw, 2.1rem)/1.3 var(--serif); letter-spacing: -.01em; }
+  figcaption { display: flex; align-items: center; gap: 14px; }
+  .ini { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--terra); color: #fff; font-weight: 600; font-size: .9rem; }
+  figcaption span:last-child { display: grid; line-height: 1.3; }
+  figcaption small { color: var(--ink-2); }
+
+  .bar { display: flex; align-items: center; gap: 16px; margin-top: 30px; }
+  .ctrl { display: flex; gap: 8px; }
+  .arrow { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--terra-d) 35%, transparent); transition: background-color .5s, border-color .5s, color .5s; }
+  .arrow:hover { background: var(--terra); border-color: var(--terra); color: #fff; }
+  .arrow svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .counter { font-size: .9rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .counter b { color: var(--ink); }
+  .progress { flex: 1; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--terra-d) 20%, transparent); overflow: hidden; }
+  .progress span { display: block; height: 100%; background: var(--terra); transform-origin: 0 50%; transform: scaleX(0); }
+
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+</style>

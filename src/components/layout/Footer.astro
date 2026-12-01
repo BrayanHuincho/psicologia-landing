@@ -1,0 +1,78 @@
+---
+import Logo from "@/components/ui/Logo.astro";
+import { navLinks, site } from "@/data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="footer" data-footer>
+  <div class="wrap">
+    <div class="top">
+      <p class="big" data-split>Cuando sientas que es momento, <em>escríbeme.</em></p>
+      <div class="top-actions" data-fade>
+        <a href={site.whatsapp} class="btn btn--terra" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a href={`mailto:${site.email}`} class="mail">{site.email}</a>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h3>Consultorio</h3>
+        <p>{site.address}<br />{site.reference}</p>
+      </div>
+      <div class="col">
+        <h3>Horario</h3>
+        {site.hours.map((h) => <p>{h.days}<br /><span>{h.time}</span></p>)}
+      </div>
+      <div class="col">
+        <h3>Navegar</h3>
+        <ul>{navLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+      <div class="col crisis">
+        <h3>Si es una emergencia</h3>
+        <p>Este consultorio no atiende crisis. Llama gratis a la <b>Línea 113, opción 5</b> (MINSA), disponible las 24 horas.</p>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <a href="#top" class="brand"><Logo size={30} /> {site.fullName}</a>
+      <p>{site.license} · RUC {site.ruc} · © {year} · <a href="https://github.com/BrayanHuincho" target="_blank" rel="noopener" class="credit">Desarrollado por Brayan Huincho</a></p>
+      <ul class="social">{site.social.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--deep); color: var(--on-deep); padding: clamp(56px, 6vw, 88px) var(--pad) 28px; }
+  .top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: end; padding-bottom: 44px; border-bottom: 1px solid color-mix(in srgb, var(--on-deep) 16%, transparent); }
+  .big { font: 400 clamp(2rem, 4.4vw, 3.5rem)/1.08 var(--serif); letter-spacing: -.02em; max-width: 16ch; }
+  .big em { color: #e3a58c; }
+  .top-actions { display: grid; justify-items: end; gap: 14px; }
+  .top-actions .btn { --fill: var(--on-deep); --fill-ink: var(--deep); }
+  .mail { opacity: .8; border-bottom: 1px solid currentColor; transition: opacity .4s; }
+  .mail:hover { opacity: 1; }
+
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; padding: 40px 0; }
+  .col h3 { font: 600 .8rem/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; opacity: .6; margin-bottom: 14px; }
+  .col p { font-size: .95rem; margin-bottom: 8px; }
+  .col span { opacity: .75; }
+  .col ul { list-style: none; display: grid; gap: 6px; font-size: .95rem; }
+  .col a { transition: opacity .4s; }
+  .col a:hover { opacity: .65; }
+  .crisis p { padding: 14px 16px; border-radius: 16px; background: var(--deep-2); font-size: .9rem; }
+
+  .bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 22px; border-top: 1px solid color-mix(in srgb, var(--on-deep) 16%, transparent); font-size: .85rem; }
+  .bottom p { opacity: .7; }
+  .credit { white-space: nowrap; border-bottom: 1px solid currentColor; transition: opacity .4s; }
+  .credit:hover { opacity: .7; }
+  .brand { --logo-bg: var(--on-deep); --logo-fg: var(--deep); display: flex; align-items: center; gap: 10px; font: 400 1.1rem var(--serif); }
+  .social { display: flex; gap: 18px; list-style: none; }
+  .social a { opacity: .8; transition: opacity .4s; }
+  .social a:hover { opacity: 1; }
+
+  @media (max-width: 900px) {
+    .top { grid-template-columns: 1fr; }
+    .top-actions { justify-items: start; }
+    .cols { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,18 @@
+---
+interface Props { pill: string; title: string; center?: boolean }
+const { pill, title, center = false } = Astro.props;
+---
+<div class:list={["head", { "head--center": center }]}>
+  <span class="pill" data-fade>{pill}</span>
+  <h2 data-split set:html={title} />
+  <div class="extra"><slot /></div>
+</div>
+
+<style>
+  .head { display: grid; gap: 16px; margin-bottom: clamp(32px, 4vw, 52px); max-width: 760px; }
+  .head .pill { justify-self: start; }
+  .head--center { margin-inline: auto; text-align: center; justify-items: center; }
+  .head--center .pill { justify-self: center; }
+  .extra:empty { display: none; }
+  .extra { color: var(--ink-2); max-width: 54ch; }
+</style>
