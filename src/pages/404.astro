@@ -1,0 +1,37 @@
+---
+import "@/styles/base.css";
+import { site } from "@/data/site";
+---
+
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Página no encontrada · {site.name}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&display=swap" rel="stylesheet" />
+    <script is:inline>
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+    </script>
+  </head>
+  <body>
+    <main class="nf">
+      <p class="code">404</p>
+      <h1>Esta página no existe.</h1>
+      <p>Puede que el enlace esté mal escrito o que la página se haya movido.</p>
+      <a href="/" class="btn btn--terra">Volver al inicio</a>
+    </main>
+  </body>
+</html>
+
+<style>
+  .nf { min-height: 100svh; display: grid; place-content: center; justify-items: start; gap: 16px; padding: 40px var(--pad); max-width: 640px; margin-inline: auto; }
+  .code { font-family: var(--display, inherit); font-size: clamp(4rem, 14vw, 8rem); font-weight: 700; line-height: 1; color: var(--ink); opacity: .15; }
+  h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
+  p { color: var(--ink-2, var(--ink)); font-size: 1.05rem; }
+  .btn { margin-top: 8px; }
+</style>
