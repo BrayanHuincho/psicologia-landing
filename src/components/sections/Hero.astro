@@ -39,10 +39,10 @@ const facts = [
     <div class="stage">
       <span class="panel" aria-hidden="true" data-hero-panel></span>
       <div class="portrait" data-hero-portrait>
-        <Image src={lucia} alt="Lucía Ramos, psicóloga clínica, sonriendo" widths={[480, 720, 960]} sizes="(max-width: 1000px) 80vw, 40vw" format="webp" loading="eager" fetchpriority="high" />
+        <Image src={lucia} alt="Lucía Ramos, psicóloga clínica, sonriendo" widths={[320, 480, 720, 960]} sizes="(max-width: 1000px) 80vw, 40vw" format="webp" loading="eager" fetchpriority="high" quality={75} />
       </div>
       <div class="room" data-hero-room>
-        <Image src={sala} alt="Consultorio con dos sillones, plantas y luz natural" widths={[320, 520]} sizes="(max-width: 1000px) 40vw, 18vw" loading="eager" data-hero-room-img />
+        <Image src={sala} alt="Consultorio con dos sillones, plantas y luz natural" widths={[320, 520]} sizes="(max-width: 1000px) 40vw, 18vw" loading="eager" data-hero-room-img format="webp" quality={75} />
       </div>
     </div>
     <figcaption class="caption" data-hero-caption>{site.fullName} · {site.license} · Colegio de Psicólogos del Perú</figcaption>

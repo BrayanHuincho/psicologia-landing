@@ -6,7 +6,7 @@ import { qsa } from "@/lib/utils/dom";
 export function initSmoothScroll(reduce: boolean): Lenis | null {
   let lenis: Lenis | null = null;
 
-  if (!reduce) {
+  if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((time) => lenis?.raf(time * 1000));
@@ -18,7 +18,7 @@ export function initSmoothScroll(reduce: boolean): Lenis | null {
     a.addEventListener("click", (e) => {
       const id = a.getAttribute("href");
       if (!id || id === "#") return;
-      const target = document.querySelector<HTMLElement>(id);
+      const target = document.getElementById(decodeURIComponent(id.slice(1)));
       if (!target) return;
       e.preventDefault();
       if (lenis) lenis.scrollTo(target, { offset: id === "#top" ? 0 : -72, duration: 1.8 });

@@ -15,7 +15,7 @@ export function runPreloader(reduce: boolean, onReveal?: () => void): Promise<vo
     document.body.classList.remove("is-loading");
   };
 
-  if (!loader || !name || reduce) {
+  if (!loader || !name || reduce || window.matchMedia("(pointer: coarse)").matches) {
     finish();
     onReveal?.();
     return Promise.resolve();

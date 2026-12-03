@@ -71,9 +71,11 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="is-loading">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <noscript><style>body.is-loading { overflow: auto; } [data-loader] { display: none !important; }</style></noscript>
     <Preloader />
     <Nav />
-    <main id="top"><slot /></main>
+    <main id="top"><div id="contenido" tabindex="-1"></div><slot /></main>
     <Footer />
 
     <script>
