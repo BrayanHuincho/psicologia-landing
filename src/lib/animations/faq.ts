@@ -5,6 +5,7 @@ import { qs, qsa } from "@/lib/utils/dom";
 export function initFaq() {
   const items = qsa("[data-faq-item]");
   if (!items.length) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const parts = (item: HTMLElement) => ({
     btn: qs<HTMLButtonElement>("[data-faq-btn]", item),
@@ -15,6 +16,12 @@ export function initFaq() {
     const { btn, panel } = parts(item);
     if (!btn || !panel || btn.getAttribute("aria-expanded") !== "true") return;
     btn.setAttribute("aria-expanded", "false");
+    if (reduceMotion) {
+      panel.hidden = true;
+      gsap.set(panel, { clearProps: "height,opacity" });
+      ScrollTrigger.refresh();
+      return;
+    }
     gsap.to(panel, {
       height: 0, opacity: 0, duration: 0.7, ease: "power2.inOut",
       onComplete: () => {
@@ -30,7 +37,11 @@ export function initFaq() {
     if (!btn || !panel) return;
     btn.setAttribute("aria-expanded", "true");
     panel.hidden = false;
-    if (!animate) return;
+    if (!animate || reduceMotion) {
+      gsap.set(panel, { clearProps: "height,opacity" });
+      ScrollTrigger.refresh();
+      return;
+    }
     gsap.fromTo(panel, { height: 0, opacity: 0 }, {
       height: "auto", opacity: 1, duration: 0.9, ease: "power2.inOut",
       onComplete: () => ScrollTrigger.refresh(),
